@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BetaCorp – GenAI Adoption Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      .card { box-shadow: none !important; border: 1px solid #e5e7eb }
+      body { background: white !important; }
+    }
+    .card { transition: transform 120ms ease, box-shadow 120ms ease; }
+    .card:hover { transform: translateY(-2px) }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <div class="max-w-7xl mx-auto p-6 space-y-6">
+    <header class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="text-2xl md:text-3xl font-bold">BetaCorp – GenAI Adoption Dashboard</h1>
+        <p class="text-slate-600">Tracking progress from Problem → Insights → Solutions → Experiments → Next Steps</p>
+      </div>
+      <div class="no-print flex items-center gap-2">
+        <button id="printBtn" class="px-4 py-2 rounded-full bg-black text-white hover:opacity-90">Print / Save PDF</button>
+        <button id="toggleTheme" class="px-4 py-2 rounded-full bg-white ring-1 ring-slate-300 hover:bg-slate-100">Toggle Dark</button>
+      </div>
+    </header>
+
+    <!-- Top KPIs -->
+    <section class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="card rounded-2xl bg-white ring-1 ring-slate-200 p-5">
+        <div class="text-sm text-slate-500">Policy Clarity</div>
+        <div class="text-3xl font-semibold">72%</div>
+        <div class="mt-2 h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div class="h-2 bg-blue-500" style="width:72%"></div>
+        </div>
+      </div>
+      <div class="card rounded-2xl bg-white ring-1 ring-slate-200 p-5">
+        <div class="text-sm text-slate-500">Training Confidence</div>
+        <div class="text-3xl font-semibold">64%</div>
+        <div class="mt-2 h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div class="h-2 bg-emerald-500" style="width:64%"></div>
+        </div>
+      </div>
+      <div class="card rounded-2xl bg-white ring-1 ring-slate-200 p-5">
+        <div class="text-sm text-slate-500">Workflow Integration</div>
+        <div class="text-3xl font-semibold">59%</div>
+        <div class="mt-2 h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div class="h-2 bg-amber-500" style="width:59%"></div>
+        </div>
+      </div>
+      <div class="card rounded-2xl bg-white ring-1 ring-slate-200 p-5">
+        <div class="text-sm text-slate-500">Cultural Readiness</div>
+        <div class="text-3xl font-semibold">68%</div>
+        <div class="mt-2 h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div class="h-2 bg-fuchsia-500" style="width:68%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem + Opportunities -->
+    <section class="grid md:grid-cols-2 gap-6">
+      <div class="card rounded-2xl bg-white ring-1 ring-slate-200 p-6">
+        <h2 class="text-xl font-semibold mb-2">🧩 Problem</h2>
+        <p class="text-slate-700">Meaningful GenAI adoption remains inconsistent. The gap between experimentation and day-to-day integration limits productivity and strategic value.</p>
+        <p class="text-sm text-slate-600 mt-3"><strong>Key Question:</strong> How can BetaCorp overcome adoption barriers to achieve enterprise-wide integration and value realization?</p>
+      </div>
+      <div class="card rounded-2xl bg-white ring-1 ring-slate-200 p-6">
+        <h2 class="text-xl font-semibold mb-2">💡 Strategic Opportunities</h2>
+        <ul class="list-disc pl-5 space-y-1 text-slate-700">
+          <li>GenAI Governance Framework</li>
+          <li>Structured Training Program (hands-on use cases, certification)</li>
+          <li>Leadership Enablement & Modeling</li>
+          <li>Embed GenAI into documentation-heavy workflows</li>
+          <li>AI Culture Playbook & success stories</li>
+          <li>Measure & Reward adoption outcomes</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Charts -->
+    <section class="grid lg:grid-cols-2 gap-6">
+      <div class="card rounded-2xl bg-white ring-1 ring-slate-200 p-6">
+        <h3 class="text-lg font-semibold mb-3">📈 Adoption Readiness (Index)</h3>
+        <canvas id="readinessChart" height="140"></canvas>
+      </div>
+      <div class="card rounded-2xl bg-white ring-1 ring-slate-200 p-6">
+        <h3 class="text-lg font-semibold mb-3">🧪 Experiment Targets</h3>
+        <canvas id="experimentsChart" height="140"></canvas>
+        <p class="text-xs text-slate-500 mt-2">Targets: +25% policy-driven usage • ≥80% post-training confidence • 2× engagement from leadership challenge • 15% faster task completion.</p>
+      </div>
+    </section>
+
+    <!-- Next Steps -->
+    <section class="card rounded-2xl bg-white ring-1 ring-slate-200 p-6">
+      <h3 class="text-lg font-semibold mb-3">🚀 Next Steps</h3>
+      <ol class="list-decimal pl-5 space-y-1 text-slate-700">
+        <li>Refine interview framework (culture & policy focus)</li>
+        <li>Finalize GenAI Maturity Framework</li>
+        <li>Build Adoption Journey Map (awareness → mastery)</li>
+        <li>Prepare pilot roadmap for leadership</li>
+      </ol>
+      <div class="no-print mt-4 flex flex-wrap gap-2">
+        <button class="px-4 py-2 rounded-full bg-emerald-600 text-white hover:opacity-90" onclick="alert('Workshop started!')">Start Workshop</button>
+        <button class="px-4 py-2 rounded-full bg-white ring-1 ring-slate-300 hover:bg-slate-100" onclick="compact()">Toggle Compact</button>
+      </div>
+    </section>
+
+    <footer class="text-xs text-slate-500 pt-2">© BetaCorp – GenAI Workplace Adoption Dashboard</footer>
+  </div>
+
+  <script>
+    // Theme toggle
+    const toggleTheme = document.getElementById('toggleTheme');
+    toggleTheme.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      document.body.classList.toggle('bg-slate-900');
+      document.body.classList.toggle('text-slate-100');
+    });
+
+    // Print
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+    function compact() {
+      document.querySelectorAll('.card').forEach(c => c.classList.toggle('p-4'));
+    }
+
+    // Charts
+    const readinessCtx = document.getElementById('readinessChart').getContext('2d');
+    const experimentsCtx = document.getElementById('experimentsChart').getContext('2d');
+
+    new Chart(readinessCtx, {
+      type: 'radar',
+      data: {
+        labels: ['Policy Clarity', 'Training Confidence', 'Leadership Influence', 'Workflow Integration', 'Cultural Readiness'],
+        datasets: [{
+          label: 'Current',
+          data: [72, 64, 45, 59, 68],
+          fill: true,
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: { r: { suggestedMin: 0, suggestedMax: 100, ticks: { stepSize: 20 }}},
+        plugins: { legend: { display: false } }
+      }
+    });
+
+    new Chart(experimentsCtx, {
+      type: 'bar',
+      data: {
+        labels: ['Policy Usage ↑', 'Training Confidence ↑', 'Leadership Engagement ↑', 'Task Speed ↑'],
+        datasets: [{
+          label: 'Target',
+          data: [25, 80, 200, 15],
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { beginAtZero: true }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
